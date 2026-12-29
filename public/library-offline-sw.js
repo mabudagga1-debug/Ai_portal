@@ -1,0 +1,7 @@
+/* Only the library shell is cached. Other site routes, API requests and credentials are untouched. */
+const CACHE='masar-library-shell-v1';
+const paths=['library.html','assistant.css','study-library.css','study-library.js'];
+const base=new URL('./',self.location.href),allowed=new Map(paths.map(path=>[new URL(path,base).pathname,new URL(path,base).href]));
+self.addEventListener('install',event=>{event.waitUntil((async()=>{const cache=await caches.open(CACHE);for(const url of allowed.values()){const response=await fetch(url,{cache:'reload',credentials:'same-origin'});if(!response.ok||response.redirected)throw new Error('shell');await cache.put(url,response);}await self.skipWaiting();})());});
+self.addEventListener('activate',event=>{event.waitUntil((async()=>{for(const key of await caches.keys()){if(key.startsWith('masar-library-shell-')&&key!==CACHE)await caches.delete(key);}await self.clients.claim();})());});
+self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET')return;const url=new URL(req.url);if(url.origin!==self.location.origin||!allowed.has(url.pathname))return;const key=allowed.get(url.pathname);event.respondWith((async()=>{const cache=await caches.open(CACHE);try{const response=await fetch(req);if(response.ok&&!response.redirected){await cache.put(key,response.clone());return response;}return (await cache.match(key))||response;}catch{const cached=await cache.match(key);return cached||new Response('Offline',{status:503});}})());});

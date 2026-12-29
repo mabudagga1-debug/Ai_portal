@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141427"><title>اسأل ملفات المساق | مسار</title>
+<link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="assistant.css"><link rel="stylesheet" href="pdf-study.css">
+<script defer src="study-library.js"></script><script defer src="katex.min.js"></script><script type="module" src="pdf-study.js?v=13"></script>
+</head>
+<body>
+<header class="top">
+ <div class="top-inner">
+  <a class="brand" href="index.html"><span class="logo"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 4h12l6 6v18H7z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M19 4v7h6M11 15h7M11 20h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="23" cy="22" r="4.5" fill="#b9e9da" stroke="#31294f" stroke-width="1.8"/><path d="m26 25 3 3" stroke="#31294f" stroke-width="2.2" stroke-linecap="round"/></svg></span><span>اسأل ملفات المساق<span class="subbrand">مسار · مساحة دراستك</span></span></a>
+  <span class="status pdf-status" id="engineStatus"><i></i>البحث على جهازك</span>
+  <a href="assistant.html" class="back">المساعد <span aria-hidden="true">‹</span></a>
+ </div>
+</header>
+<main class="pdf-workspace">
+ <section class="welcome pdf-hero">
+  <div class="hero-copy"><p class="eyebrow">مصادرك أولًا</p><h1>فتّش داخل سلايداتك.</h1><p>أضف ملفات الـ PDF الخاصة بمساقك وابحث في نص الصفحات الفعلي. شوف المقطع ورقم الصفحة قبل ما تطلب شرحًا ذكيًا.</p></div>
+  <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 128 94" fill="none"><rect x="18" y="8" width="78" height="70" rx="12" fill="#302a4b" stroke="#a79ae0" stroke-width="2" transform="rotate(-6 18 8)"/><rect x="37" y="16" width="68" height="69" rx="12" fill="#39385b" stroke="#cbb9ff" stroke-width="2"/><path d="M49 33h42M49 43h26M49 53h34M49 63h19" stroke="#ad9dda" stroke-width="3" stroke-linecap="round"/><circle cx="96" cy="66" r="19" fill="#1d514f" stroke="#87f1d1" stroke-width="2.4"/><path d="M91 66h10M96 61v10M110 80l11 11" stroke="#87f1d1" stroke-width="3" stroke-linecap="round"/></svg></div>
+  <div class="step-list"><span><b>1</b> أضف ملفًا</span><span><b>2</b> ابحث واستعرض</span><span><b>3</b> اشرح المقطع</span></div>
+ </section>
+ <div class="pdf-grid">
+  <aside class="pdf-sidebar" aria-label="ملفات البحث">
+   <section class="pdf-card add-card">
+    <div class="section-head"><span class="section-num">01</span><div><h2>ملفات المساق</h2><p>اختَر ملفاتك من جهازك.</p></div></div>
+    <label id="dropZone" class="dropzone" for="pdfFiles"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM15 3v5h4M12 17v-6m-3 3 3-3 3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>اختر ملفات PDF</strong><small>أو اسحبها هنا · حتى 6 ملفات، 40MB للملف</small></label>
+    <input type="file" id="pdfFiles" accept=".pdf,application/pdf" multiple class="sr-only">
+    <section id="librarySource" class="library-source" hidden><p>ملف محفوظ في مكتبتك بدون نت:</p><strong id="librarySourceName" dir="auto">ملف PDF</strong><button type="button" class="secondary" id="readLibraryPdf">اقرأ النسخة المحفوظة</button><small>سيُبحث في النسخة المحلية بدون إعادة تنزيل أو رفع.</small></section>
+    <p class="private-note">تبقى الملفات ونصوصها داخل المتصفح. لا تُرفع الملفات إلى الخادم.</p>
+    <details id="remoteDetails" class="remote-details"><summary>أو أضف ملفًا من رابط مباشر</summary>
+      <form id="remoteForm">
+       <label for="remoteUrl">رابط PDF (HTTPS)</label>
+       <input type="url" id="remoteUrl" placeholder="https://…" required maxlength="2048" dir="ltr">
+       <label for="remoteTitle">اسم الملف (اختياري)</label>
+       <input id="remoteTitle" maxlength="100" placeholder="مثلاً: المحاضرة 3">
+       <button type="submit" class="secondary" id="fetchPdf">جلب الملف للبحث</button>
+       <small>إذا رفض المصدر الجلب من المتصفح، نزّل الملف ثم أضفه من جهازك.</small>
+      </form>
+    </details>
+    <p id="loadMessage" class="feedback" role="status" aria-live="polite"></p>
+    <div id="loading" class="loading-box" hidden><label for="loadProgress" id="loadLabel">جارٍ قراءة الملف…</label><progress id="loadProgress" max="1" value="0"></progress></div>
+    <div class="file-title"><h3>الملفات المضافة <span id="fileCount">0</span></h3><button class="text-btn" id="clearFiles" type="button" disabled>إزالة الكل</button></div>
+    <div id="fileList"><p class="empty-note">لم تضف أي ملف بعد.</p></div>
+   </section>
+   <section class="pdf-card privacy-card"><h2><span aria-hidden="true">◈</span> أنت تتحكم بخصوصيتك</h2><p>البحث محلي ومجاني؛ لا يستهلك حصة المساعد. الشرح بالذكاء الاصطناعي اختياري ويحتاج اتصالًا وحصة متاحة.</p><p class="scan-note">النسخ المصوّرة بدون طبقة نصية تحتاج OCR أولًا، ولا نخمّن محتواها.</p></section>
+  </aside>
+  <div class="pdf-main">
+   <section class="pdf-card search-card">
+    <div class="section-head"><span class="section-num mint">02</span><div><h2>ابحث في صفحات ملفاتك</h2><p>اكتب سؤالًا أو كلمة من السلايد، بالعربي أو الإنجليزي.</p></div></div>
+    <form id="searchForm" class="search-form">
+      <label class="sr-only" for="pdfQuery">سؤالك أو كلمات البحث</label>
+      <input id="pdfQuery" type="search" maxlength="200" placeholder="مثلاً: Binary Search Tree" autocomplete="off" required>
+      <button class="send" id="searchPdf" type="submit" disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="2"/><path d="m15 15 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>بحث</button>
+    </form>
+    <p id="searchSummary" class="search-summary" role="status" aria-live="polite">أضف ملفًا أولًا. ستظهر المقاطع المتطابقة مع أرقام الصفحات هنا.</p>
+    <div id="results" class="results"><div class="blank-results"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="12" y="6" width="35" height="45" rx="6" stroke="currentColor" stroke-width="1.6"/><path d="M21 19h17M21 27h15M21 35h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="44" cy="44" r="10" fill="#2b3450" stroke="currentColor" stroke-width="2"/><path d="m51 51 8 8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><p>ابحث داخل محتوى صفحاتك.</p><small>النتيجة تعرض النص كما استُخرج من الصفحة، بدون اختلاق.</small></div></div>
+   </section>
+   <section class="pdf-card explain-card">
+    <div class="section-head"><span class="section-num rose">03</span><div><h2>اشرح لي من المصادر المحددة</h2><p id="aiLabel">جارٍ فحص توفر المساعد…</p></div></div>
+    <p class="selected-count" id="selectedCount">اختر حتى 3 مقاطع من نتائج البحث.</p>
+    <div id="selectedPreview" class="selected-preview" hidden></div>
+    <form id="explainForm">
+      <label for="explainQuestion">سؤالك عن المقاطع</label><textarea id="explainQuestion" maxlength="500" rows="2" placeholder="مثلاً: اشرح الفكرة بخطوات مبسطة"></textarea>
+      <label class="consent"><input id="pdfConsent" type="checkbox"><span>أوافق على إرسال السؤال وأسماء الملفات وأرقام الصفحات والمقاطع المحددة فقط إلى مزوّد المساعد. لن يُرسل ملف PDF نفسه. لا ترسل بيانات شخصية أو نصوصًا لا تملك حق مشاركتها.</span></label>
+      <button class="send" id="explainPdf" type="submit" disabled>اشرح من المقاطع المحددة</button>
+    </form>
+    <div id="answer" class="pdf-answer" aria-live="polite" hidden></div>
+   </section>
+  </div>
+ </div>
+</main>
+<footer class="pdf-footer">مسار · بحث فعلي في المستندات · راجع النص الأصلي عند الاستشهاد.</footer>
+</body>
+</html>

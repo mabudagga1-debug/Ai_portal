@@ -1,0 +1,45 @@
+/* One consistent picker replacing platform-specific select popups; native values remain the source of truth. */
+select[data-masar-enhanced]{position:absolute!important;inset:auto!important;width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;max-width:1px!important;max-height:1px!important;margin:0!important;padding:0!important;opacity:0!important;pointer-events:none!important;clip:rect(0,0,0,0)!important;border:0!important}
+.masar-select-trigger{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:7px;text-align:start;color:#f4edff;background:#24253d;border:1px solid #75668f;border-radius:11px;min-height:44px;padding:8px 11px;min-width:0;line-height:1.4;cursor:pointer;box-shadow:none;background-image:none!important;overflow:hidden}
+.masar-select-trigger:hover{border-color:#c2abff;background:#322c4b}
+.masar-select-trigger:focus-visible{outline:3px solid #ffd078;outline-offset:2px}
+.masar-select-trigger .picker-value{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.masar-select-trigger .picker-chevron{flex:0 0 17px;width:17px;height:17px;color:#d0bcff;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.masar-select-trigger:disabled{opacity:.5;cursor:not-allowed}
+.field .masar-select-trigger,.course-scope .masar-select-trigger{width:100%;font-size:15px;background:#1b2035;border-color:#77698f}
+.course-scope .masar-select-trigger{flex:1}
+.media-toolbar .masar-select-trigger.media-sort-select{max-width:150px;min-width:100px}
+.filters .masar-select-trigger.level-jump{font-size:13px;padding:7px 9px;min-width:0}
+.filters.jump-hidden .masar-select-trigger.level-jump{display:none!important}
+.masar-picker{margin:auto;padding:0;max-width:min(560px,calc(100vw - 30px));width:100%;max-height:min(82dvh,780px);overflow:hidden;border:1px solid #8772b6;border-radius:23px;background:linear-gradient(140deg,#2f2b48,#20283d);color:#f4f0ff;box-shadow:0 20px 100px #070712b8;direction:rtl;font:15px/1.55 'IBM Plex Sans Arabic',system-ui,sans-serif}
+.masar-picker::backdrop{background:#070a18ba;backdrop-filter:blur(4px)}
+.masar-picker[open]{display:flex;flex-direction:column}
+.masar-picker-head{display:flex;gap:10px;align-items:center;padding:19px 19px 12px;border-bottom:1px solid #635878;background:#2b2843}
+.masar-picker-title{flex:1;min-width:0;margin:0;line-height:1.35;font-size:20px;font-weight:700}
+.masar-picker-subtitle{font-size:12px;color:#c8bbdd;display:block;font-weight:400;margin-top:4px}
+.masar-picker-close{width:44px;height:44px;flex:0 0 44px;border:1px solid #8170a5;border-radius:13px;background:#38314f;color:#eee4ff;font-size:23px;display:grid;place-items:center;cursor:pointer}
+.masar-picker-close:hover{background:#55426f}
+.masar-picker-searchbox{padding:12px 18px 8px;background:#2b2843}
+.masar-picker-searchbox[hidden]{display:none!important}
+.masar-picker-search{width:100%;height:46px;background:#1b1d32;color:#fff;border:1px solid #8978b1;border-radius:12px;padding:9px 13px;font:16px 'IBM Plex Sans Arabic',system-ui,sans-serif;outline-offset:2px}
+.masar-picker-search::placeholder{color:#c6badc}
+.masar-picker-search:focus-visible,.masar-picker-close:focus-visible,.masar-picker-option:focus-visible,.masar-picker-group-filter:focus-visible{outline:3px solid #ffd078;outline-offset:2px}
+.masar-picker-filters{display:flex;gap:6px;overflow:auto;padding:9px 0 2px;scrollbar-width:none}
+.masar-picker-filters:empty{display:none}
+.masar-picker-group-filter{border:1px solid #7c6b9d;border-radius:999px;white-space:nowrap;flex:none;min-height:38px;padding:6px 10px;background:#35304c;color:#e6d9f9;font:600 12px 'IBM Plex Sans Arabic',system-ui}
+.masar-picker-group-filter[aria-pressed=true]{background:#c8b5ff;border-color:#c8b5ff;color:#242039}
+.masar-picker-count{padding:6px 18px;color:#c4b8d7;font-size:12px;border-bottom:1px solid #60546f}
+.masar-picker-list{padding:10px 14px 18px;overflow:auto;overscroll-behavior:contain;scrollbar-color:#8270a8 #29253f;min-height:0}
+.masar-picker-group{--level:#c9b5ff;margin:9px 3px 5px;font-size:13px;color:var(--level);font-weight:700;padding:2px;border-bottom:1px solid color-mix(in srgb,var(--level) 30%,#39304e)}
+.masar-picker-group[data-level="2"]{--level:#92f2d2}.masar-picker-group[data-level="3"]{--level:#ffb5d3}.masar-picker-group[data-level="4"]{--level:#ffd78a}
+.masar-picker-option{display:flex;align-items:center;gap:11px;width:100%;min-height:56px;margin:6px 0;background:#262940;border:1px solid #56536e;color:#f6f3ff;border-radius:12px;padding:9px 12px;text-align:start;cursor:pointer;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
+.masar-picker-option:hover{border-color:#ad95df;background:#34304f}
+.masar-picker-option[aria-selected=true]{border-color:#ccafff;background:#493b68;box-shadow:inset 0 0 0 1px #bca5ec}
+.masar-picker-option .picker-option-text{flex:1;min-width:0;}
+.masar-picker-option .picker-option-label{display:block;font-weight:700;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.masar-picker-option .picker-option-code{display:block;color:#c6badc;font-size:12px;line-height:1.4;font-family:system-ui,sans-serif;direction:ltr;text-align:right;margin-top:4px;unicode-bidi:isolate}
+.masar-picker-option .picker-check{width:22px;height:22px;border:1px solid #9785b9;border-radius:50%;display:grid;place-items:center;flex:0 0 22px;color:transparent;font-size:14px;font-weight:700}
+.masar-picker-option[aria-selected=true] .picker-check{background:#cdb7ff;color:#241b34;border-color:#cdb7ff}
+.masar-picker-no-results{padding:25px 14px;text-align:center;color:#d3c8e5}
+@media(max-width:640px){.masar-picker{margin:auto auto 0;width:100%;max-width:100%;max-height:88dvh;border-radius:24px 24px 0 0;border-bottom:0;}.masar-picker-head{padding:16px 15px 10px}.masar-picker-title{font-size:19px}.masar-picker-searchbox{padding:11px 14px 6px}.masar-picker-list{padding:8px 11px max(18px,env(safe-area-inset-bottom))}.masar-picker-option{min-height:60px}.masar-picker-option .picker-option-label{font-size:15px}.media-toolbar .masar-select-trigger.media-sort-select{width:100%;max-width:none;min-width:0;font-size:13px;padding:6px 7px}.course-scope .masar-select-trigger{min-width:0}.quick-search-row .masar-select-trigger.level-jump{font-size:12px;padding-inline:6px;gap:3px}}
+@media(prefers-reduced-motion:no-preference){.masar-picker[open]{animation:picker-in .15s ease-out}@keyframes picker-in{from{opacity:.5;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}

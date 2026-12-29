@@ -1,0 +1,24 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "functions": {
+    "api/assistant.mjs": {
+      "maxDuration": 45
+    },
+    "api/assistant-status.mjs": {
+      "maxDuration": 10
+    },
+    "api/radar-calendar.mjs": {
+      "maxDuration": 40
+    },
+    "api/radar-subscription.mjs": {
+      "maxDuration": 45
+    },
+    "api/radar-tick.mjs": {
+      "maxDuration": 240
+    },
+    "api/radar-moodle.mjs": {
+      "maxDuration": 90
+    }
+  }
+}
