@@ -1,0 +1,7 @@
+(() => {
+const symbol='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h10a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-5l-5 3v-3a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z"/><path d="M12 6.5c0 3.4-1.6 5-5 5 3.4 0 5 1.6 5 5 0-3.4 1.6-5 5-5-3.4 0-5-1.6-5-5Z" fill="currentColor" stroke-width=".9"/></svg>';
+const nav=document.querySelector('.topbar-inner');
+if(nav&&!nav.querySelector('.assistant-link')){const a=document.createElement('a');a.href='assistant.html';a.className='req-btn assistant-link';a.innerHTML=symbol+'<span>المساعد</span>';a.setAttribute('aria-label','مساعد مسار');const share=nav.querySelector('a[href="contribute.html"]');if(share)share.after(a);else nav.append(a);}
+function attach(){const tabs=document.querySelector('.cp-tabs'),code=document.getElementById('cpCode')?.textContent?.trim();if(!tabs||!code)return;let a=tabs.querySelector('.course-assistant');if(!a){a=document.createElement('a');a.className='course-assistant';a.innerHTML=symbol+'اسأل عن المساق';tabs.appendChild(a);}let href='assistant.html?course='+encodeURIComponent(code);if(a.href!==new URL(href,location.href).href)a.href=href;a.setAttribute('aria-label','اسأل مساعد مسار عن '+code);}
+attach();const cp=document.getElementById('cpBody');if(cp){let queued=false;new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;attach()})}).observe(cp,{childList:true,subtree:true})}
+})();

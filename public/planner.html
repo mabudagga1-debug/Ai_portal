@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141427"><title>خطة امتحاناتي | مسار</title>
+<link rel="stylesheet" href="assistant.css"><link rel="stylesheet" href="smart-select.css"><link rel="stylesheet" href="study-planner.css">
+<script defer src="catalog.js"></script><script defer src="study-planner.js"></script><script defer src="smart-select.js"></script>
+</head>
+<body class="study-planner">
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html"><span class="logo"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="5" y="7" width="22" height="22" rx="5" fill="#4c3d83"/><path d="M10 4v6m12-6v6M5 14h22m-16 6 3 3 7-7" stroke="#e6deff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>خطة امتحاناتي<span class="subbrand">مسار · IUG</span></span></a>
+<span class="status"><i></i>محفوظة على جهازك</span>
+<a class="back" href="index.html">الخطة الدراسية</a>
+</div></header>
+<main class="planner-main">
+ <section class="planner-hero">
+  <div><p class="eyebrow">خطط بهدوء، وادرس بثقة</p><h1>خطة امتحاناتي</h1><p>أضف امتحاناتك والوقت المتاح يومياً، وسنقسم المراجعة إلى جلسات قابلة للإنجاز قبل كل امتحان.</p><div class="hero-actions"><a href="#planSection">جدول مراجعتك</a><a href="#moodleCard">استيراد مودل</a></div></div>
+  <div class="hero-graphic" aria-hidden="true"><svg viewBox="0 0 120 108" fill="none"><rect x="16" y="14" width="83" height="79" rx="14" fill="#292d49" stroke="#9d8ed9" stroke-width="2"/><path d="M16 35h83M35 8v15M79 8v15" stroke="#d5c5ff" stroke-width="5" stroke-linecap="round"/><rect x="28" y="46" width="17" height="13" rx="4" fill="#a897ed"/><rect x="51" y="46" width="17" height="13" rx="4" fill="#7ddbc2"/><rect x="74" y="46" width="14" height="13" rx="4" fill="#f6c77b"/><rect x="28" y="66" width="17" height="13" rx="4" fill="#5c557e"/><rect x="51" y="66" width="17" height="13" rx="4" fill="#5c557e"/><circle cx="94" cy="81" r="20" fill="#335d5a" stroke="#9ff0d5" stroke-width="2"/><path d="m85 81 6 6 11-12" stroke="#a9f8dc" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+ </section>
+ <section class="planner-metrics" aria-label="ملخص المراجعة">
+  <article><span class="metric-label">الامتحانات والمواعيد القادمة</span><strong id="examCount">0</strong><small id="nextExam">أضف موعد امتحانك</small></article>
+  <article><span class="metric-label">جلسات اليوم</span><strong id="todayTotal">0</strong><small id="todayMinutes">لا توجد جلسات بعد</small></article>
+  <article><span class="metric-label">إنجاز الخطة</span><strong id="progressPercent">0%</strong><div class="progress-track" role="progressbar" id="progressTrack" aria-label="نسبة الإنجاز" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressBar"></span></div><small id="progressLabel">0 من 0 دقيقة</small></article>
+ </section>
+ <div class="planner-grid">
+  <aside class="planner-sidebar">
+   <section class="planner-card" id="examCard">
+    <div class="card-head"><h2 id="formTitle">أضف امتحاناً</h2><span class="small-pill">بياناتك فقط</span></div>
+    <form id="examForm">
+     <label for="courseName">اسم المساق</label>
+     <select id="catalogCourse" aria-label="اختيار مساق من الخطة"><option value="">اختر من الخطة أو اكتب اسماً</option></select>
+     <input id="courseName" name="courseName" type="text" required maxlength="100" placeholder="مثلاً: الرياضيات المتقطعة" autocomplete="off">
+     <fieldset class="date-fields"><legend>تاريخ الامتحان أو التسليم</legend>
+      <div class="date-parts" dir="rtl">
+       <div><label for="examDay">اليوم</label><input type="text" inputmode="numeric" maxlength="2" id="examDay" placeholder="يوم" aria-describedby="dateError" autocomplete="off"></div>
+       <div><label for="examMonth">الشهر</label><select id="examMonth" aria-label="الشهر" aria-describedby="dateError"><option value="">اختر</option><option value="1">يناير</option><option value="2">فبراير</option><option value="3">مارس</option><option value="4">أبريل</option><option value="5">مايو</option><option value="6">يونيو</option><option value="7">يوليو</option><option value="8">أغسطس</option><option value="9">سبتمبر</option><option value="10">أكتوبر</option><option value="11">نوفمبر</option><option value="12">ديسمبر</option></select></div>
+       <div><label for="examYear">السنة</label><input type="text" inputmode="numeric" maxlength="4" id="examYear" placeholder="سنة" aria-describedby="dateError" autocomplete="off"></div>
+      </div>
+      <input type="hidden" id="examDate"><p id="dateError" class="date-error" aria-live="polite" hidden></p>
+     </fieldset><div id="deadlineTimeWrap" hidden><label for="deadlineTime">وقت الموعد (اختياري، بالتوقيت المحلي)</label><input type="time" id="deadlineTime"></div>
+     <div class="field-row">
+      <div><label for="difficulty">الصعوبة</label><select id="difficulty"><option value="1">سهلة</option><option value="2" selected>متوسطة</option><option value="3">صعبة</option></select></div>
+      <div><label for="priority">الأولوية</label><select id="priority"><option value="1">عادية</option><option value="2" selected>مهمة</option><option value="3">عالية</option></select></div>
+     </div>
+     <label for="requiredHours">ساعات المراجعة لهذا المساق</label>
+     <input type="number" min=".5" max="100" step=".5" inputmode="decimal" id="requiredHours" value="4" required>
+     <p class="field-hint">هذا تقدير يمكنك تغييره حسب عدد الفصول.</p>
+     <div class="form-actions"><button class="planner-primary" type="submit" id="saveExam">إضافة الامتحان</button><button class="planner-secondary" type="button" id="cancelEdit" hidden>إلغاء</button></div>
+    </form>
+   </section>
+   <section class="planner-card" id="capacityCard">
+    <div class="card-head"><h2>وقتي اليومي</h2></div>
+    <form id="capacityForm">
+     <label for="dailyHours">كم ساعة تستطيع المراجعة كل يوم؟</label>
+     <input type="number" min=".5" max="12" step=".5" inputmode="decimal" id="dailyHours" value="2" required>
+     <button class="planner-secondary full" type="submit">حفظ الوقت وإعادة التخطيط</button>
+    </form>
+    <p class="field-hint">جلسات من 30 دقيقة، مع توزيع الوقت حسب المواعيد والأولوية والصعوبة.</p>
+   </section>
+   <section class="planner-card moodle-card" id="moodleCard">
+    <div class="card-head"><h2>استيراد تقويم Moodle</h2><span class="small-pill">اختياري</span></div>
+    <p class="field-hint">نزّل تقويم Moodle بصيغة ICS، ثم اختر الملف من جهازك. لن نطلب بيانات الدخول أو نرفع التقويم لأي خادم.</p>
+    <details class="moodle-guide"><summary>كيف أستورد من Moodle؟</summary>
+     <ol>
+      <li>سجّل دخولك إلى <a href="https://moodle.iugaza.edu.ps/login/index.php" target="_blank" rel="noopener noreferrer">مودل الجامعة الإسلامية الرسمي</a> من متصفحك.</li>
+      <li>افتح التقويم (Calendar) من قائمة الموقع أو لوحة التحكم.</li>
+      <li>اختر تصدير التقويم (Export calendar).</li>
+      <li>حدد الأحداث التي تريدها والفترة الزمنية المناسبة، مثل الأحداث القادمة أو أحداث المساقات إن ظهر هذا الخيار.</li>
+      <li>اضغط تصدير (Export) لتنزيل ملف <span dir="ltr">.ics</span> إلى جهازك. لا تشارك رابط التقويم السري.</li>
+      <li>ارجع إلى مسار، اضغط اختيار ملف التقويم أدناه، ثم اختر ملف <span dir="ltr">.ics</span> الذي نزلته.</li>
+      <li>حدد مواعيد الامتحانات والتسليمات والإغلاق التي تهمك فقط (الفتح للمعلومة وليس موعداً نهائياً)، ثم اضغط إضافة المحدد وعدّل ساعات المراجعة لكل موعد.</li>
+     </ol>
+     <p>قد تختلف أسماء القوائم حسب نسخة Moodle. هذه نسخة محلية من المواعيد وليست مزامنة تلقائية؛ إذا تغير موعد أعد تصدير الملف؛ سيظهر خيار تحديث الموعد عند تطابق المعرّف، مع الاحتفاظ بساعاتك وإنجازك. راجع المواعيد التي حُذفت من Moodle يدوياً. لا تُرسل إشعارات تلقائية أو تطلب كلمات مرور.</p>
+     <a class="guide-source" href="https://docs.moodle.org/503/en/Calendar_export" target="_blank" rel="noopener noreferrer">دليل Moodle للتقويم</a>
+    </details>
+    <label class="file-label" for="calendarFile">اختيار ملف التقويم (.ics)</label>
+    <input type="file" id="calendarFile" accept=".ics,text/calendar">
+    <p class="field-hint" id="calendarStatus" role="status"></p>
+    <div id="calendarEvents" class="calendar-events"></div>
+    <button class="planner-primary full" type="button" id="importEvents" hidden>إضافة / تحديث المواعيد المحددة</button>
+   </section>
+   <section class="planner-card note-card" id="planNote"><h2>كيف نرتب الخطة؟</h2><p>نقدم الامتحان الأقرب، ونوزع المراجعة على الأيام المتاحة. تُخصص الجلسة الأخيرة للمراجعة النهائية، ولا نضع جلسات بعد موعد الامتحان. إن لم يكفِ الوقت، نوضح النقص بدل المبالغة في ساعات الدراسة.</p><p>مواعيدك تُدخلها بنفسك؛ ليست جدولاً رسمياً من الجامعة.</p></section>
+  </aside>
+  <div class="planner-content">
+   <section class="planner-card" id="examsSection">
+    <div class="card-head"><h2>امتحاناتي ومواعيدي</h2><span class="small-pill" id="coursesBadge">0 امتحان</span></div>
+    <div id="examList" class="exam-list"></div>
+   </section>
+   <section class="planner-card plan-section" id="planSection">
+    <div class="card-head plan-head"><div><p class="eyebrow">خطوة بخطوة</p><h2>جدول المراجعة</h2></div><div class="plan-tools"><button type="button" class="planner-secondary" id="replan">إعادة التوزيع</button><button type="button" class="planner-secondary" id="printPlan">طباعة / PDF</button></div></div>
+    <p class="planner-warning" id="capacityWarning" hidden role="status"></p>
+    <div class="plan-tabs" role="group" aria-label="عرض الجدول">
+     <button type="button" data-filter="today" aria-pressed="false">اليوم<span id="todayBadge"></span></button><button type="button" data-filter="upcoming" aria-pressed="false">القادم</button><button type="button" data-filter="overdue" aria-pressed="false">متأخر<span id="overdueBadge"></span></button><button type="button" data-filter="all" aria-pressed="true">كل الأيام</button>
+    </div>
+    <div id="schedule" class="schedule" aria-live="polite"></div>
+   </section>
+  </div>
+ </div>
+ <p class="planner-footer">هذه أداة لتنظيم المراجعة، وليست تقويماً رسمياً. كل المعلومات محفوظة محلياً في المتصفح، بدون إرسالها إلى خادم أو نموذج ذكاء اصطناعي.</p>
+ <div id="plannerToast" role="status" aria-live="polite" hidden></div>
+</main>
+</body></html>

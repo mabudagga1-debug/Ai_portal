@@ -105,7 +105,164 @@
   .success-actions .primary{background:linear-gradient(135deg, var(--amber), #f2b74e); color:#1a1206; border:none;}
 
   footer{text-align:center; color:var(--muted); font-size:12px; padding:24px; opacity:.7;}
+
+/* MASAR AI / design candidate — additive, removable presentation layer */
+:root {
+  --bg:#10151e;
+  --panel:#192231;
+  --panel-2:#202c3d;
+  --line:#3a485d;
+  --text:#f3f5fa;
+  --muted:#aab8ca;
+  --amber:#ffc66b;
+  --amber-dim:#72552d;
+  --violet:#a9a4ff;
+  --violet-dim:#494777;
+  --mint:#65dfb5;
+  --danger:#ff9a93;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.18);
+  --shadow-md:0 8px 26px rgba(0,0,0,.24);
+  --shadow-amber:0 4px 14px rgba(255,198,107,.12);
+}
+html{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;scroll-padding-block-start:100px;}
+body{background:var(--bg);color:var(--text);line-height:1.6;}
+.bg-aurora{display:none;}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;}
+.topbar{background:#141d2a;border-bottom:1px solid var(--line);backdrop-filter:none;}
+.topbar-inner{gap:12px;padding-block:12px;}
+.brand{min-width:0;gap:10px}
+.brand-mark{width:40px;height:40px;flex:0 0 40px;background:var(--amber);color:#16202e;border-radius:11px;box-shadow:none;font-size:16px;}
+.brand-text{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:19px;line-height:1.35;}
+.brand-text span{color:var(--muted);font-size:12px;line-height:1.5}
+.back-link{color:var(--text);min-height:44px;border-radius:10px;padding:9px 13px;}
+.hero h1{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;letter-spacing:0;line-height:1.32;}
+.hero h1 em{color:var(--amber);text-shadow:none;}
+.hero p{color:var(--muted);line-height:1.75;}
+.eyebrow{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600;letter-spacing:0;color:var(--amber);box-shadow:none;border-radius:8px;}
+.eyebrow .dot{animation:none;box-shadow:none;}
+footer{color:var(--muted);opacity:1;}
+@media(max-width:640px){
+ .topbar-inner{padding-inline:16px;gap:12px;}
+ .brand-mark{width:36px;height:36px;flex-basis:36px;font-size:14px}
+ .brand-text{font-size:17px}
+ .brand-text span{font-size:11px}
+ .back-link{font-size:13px;padding:8px 10px}
+ html{scroll-padding-block-start:82px;}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+
+.topbar-inner,.wrap{max-width:820px;}
+.wrap{padding:28px 24px 46px;}
+.hero{margin-bottom:20px;}
+.hero h1{font-size:clamp(27px,3.7vw,38px);margin:0 0 8px;}
+.hero p{font-size:16px;line-height:1.7;}
+.card{padding:26px 28px;border:1px solid #46566c;border-radius:16px;background:var(--panel);box-shadow:none;}
+.field{margin-bottom:19px;}
+.field label{display:block;color:var(--text);font-weight:600;font-size:15px;margin-bottom:7px;}
+.field .hint{font-size:13px;color:var(--muted);line-height:1.6;}
+.field input[type=text],.field input[type=url],.field textarea,.field select{min-height:46px;font-size:16px;background:#111a28;border:1px solid #566980;border-radius:9px;color:var(--text);}
+.field input::placeholder,.field textarea::placeholder{color:#a3b0c3;}
+.field select{color-scheme:dark;}
+.field textarea{min-height:92px;resize:vertical;}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--amber);box-shadow:0 0 0 3px #ffc66b20;outline:none;}
+.kind-tabs{padding:4px;background:#111a28;border:1px solid var(--line);border-radius:11px;gap:5px;margin-bottom:20px;}
+.kind-tab{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--text);font-size:14px;font-weight:600;border:0;border-radius:7px;}
+.kind-tab.active{background:var(--amber);color:#17202a;border-color:var(--amber);}
+.kind-tab:hover:not(.active){background:var(--panel-2);}
+.drop-zone{background:#111a28;border:1px dashed #8d9cb1;padding:26px 16px;border-radius:11px;}
+.drop-zone .dz-title{font-size:16px;}
+.drop-zone .dz-sub{font-size:13px;line-height:1.5;}
+.submit-btn{background:var(--amber);box-shadow:none;color:#17202a;font-size:16px;min-height:48px;}
+.submit-btn:hover{background:#ffda98;transform:none;}
+.file-picked button{min-height:44px;}
+.success-actions a,.success-actions button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;}
+@media(max-width:640px){.wrap{padding:21px 16px 28px;}.hero h1{font-size:28px;}.hero p{font-size:14px;}.card{padding:17px 15px;}.field{margin-bottom:16px;}.kind-tabs{margin-bottom:16px;}.kind-tab{font-size:13px;}}
+
+
+/* Round 2: compact but touch-friendly upload flow */
+.wrap{padding-block:20px 32px;}
+.hero{margin-bottom:14px;}
+.hero h1{font-size:clamp(26px,3.6vw,35px);margin-bottom:6px;}
+.card{padding-block:20px;}
+.field{margin-bottom:13px;}
+.field label{margin-bottom:4px;}
+.field .hint{margin-top:3px;}
+.field textarea{min-height:70px;}
+.kind-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:13px;}
+.kind-tab{min-width:0;padding:5px 8px;}
+.field select{
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='20' height='20'%3E%3Cpath fill='none' stroke='%23f3f5fa' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round' d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:left 12px center;background-size:18px;padding-left:42px;cursor:pointer;
+}
+#urlInput{direction:ltr;text-align:left;unicode-bidi:plaintext;}
+.field label .required-note{color:var(--amber);font-weight:500;font-size:12px;margin-inline-start:4px;}
+@media(max-width:640px){.wrap{padding-block:17px 26px;}.hero{margin-bottom:12px;}.card{padding-block:15px;}.kind-tabs{gap:4px;margin-bottom:12px;}.kind-tab{font-size:13px;padding:5px 4px;}.field{margin-bottom:13px;}.field textarea{min-height:74px;}}
+
+
+.kind-tab{font-family:'IBM Plex Sans Arabic',sans-serif;}
+.kind-tab:focus-visible{outline-offset:2px;}
+
+
+.file-picked .name{unicode-bidi:plaintext;}
+.field select{font-family:'IBM Plex Sans Arabic',Arial,sans-serif;}
+
+
+.back-link{display:inline-flex;align-items:center;gap:7px;}
+.back-link::before{content:"";width:17px;height:17px;flex:0 0 17px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4' d='M3 12h17m-6-6 6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;}
+
+
+.kind-tab .mode-icon{width:18px;height:18px;flex:0 0 18px;background:currentColor;mask-size:contain;mask-repeat:no-repeat;mask-position:center;}
+.kind-tab[data-kind="link"] .mode-icon{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='m9 15 6-6m-7 4-2 2a3.5 3.5 0 0 0 5 5l4-4a3.5 3.5 0 0 0 0-5M9 13a3.5 3.5 0 0 1 0-5l4-4a3.5 3.5 0 0 1 5 5l-2 2'/%3E%3C/svg%3E");}
+.kind-tab[data-kind="file"] .mode-icon{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M6 3h8l4 4v14H6V3Zm8 0v5h4M9 13h6m-6 4h4'/%3E%3C/svg%3E");}
+.kind-tab[data-kind="note"] .mode-icon{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M5 3h14v14l-4 4H5V3Zm9 18v-5h5M8 8h8m-8 4h6'/%3E%3C/svg%3E");}
+.kind-tab{gap:6px;}
+
+
+.back-link{min-height:44px;}
+.field .hint{font-size:13px;}
+
 </style>
+<style id="campus-color-edition">
+/* Campus edition: color carries information, not noise. Presentation only. */
+:root{
+ --bg:#101323; --panel:#202039; --panel-2:#272944; --line:#51516c;
+ --text:#f7f7ff; --muted:#b9bad0; --amber:#ffd078; --violet:#b6a5ff; --mint:#64e9c4;
+ --pink:#ff9dc5; --blue:#91caff;
+ --campus-rainbow:linear-gradient(120deg,#b29aff 0%,#6be3d7 46%,#ffd078 100%);
+}
+body{background:radial-gradient(ellipse at 91% 3%,#32234f 0,transparent 37rem),radial-gradient(ellipse at 1% 21%,#123a48 0,transparent 32rem),#101323;color:var(--text);}
+.topbar{background:linear-gradient(112deg,#222044,#1b2840 58%,#24213e);border-bottom-color:#554c72;box-shadow:0 5px 24px #07091c40;}
+.brand-mark{background:linear-gradient(135deg,#d4b5ff,#a397ff 55%,#7ee8d7);color:#25203d;border:1px solid #e2dcff;box-shadow:0 4px 18px #b09dff35;border-radius:12px;}
+.brand-text span{color:#c8c8dc;}
+.eyebrow{background:#312844;color:#f0d4ff;border-color:#76628a;border-radius:999px;}
+.eyebrow .dot{background:#e4a2ff;box-shadow:0 0 11px #e4a2ff80;}
+.hero h1{color:#fff4fc;}
+.hero p{color:#c3c5df;}
+.back-link,.cp-burger,.rv-back{border-color:#696087;color:#f0ecff;}
+:focus-visible{outline-color:#f1d17d;}
+footer{color:#b5b8d2;}
+@media(prefers-reduced-motion:no-preference){.course,.path-node,.subj-card,.file-dl,.open-course-btn,.kind-tab,.submit-btn{transition:background-color .18s,border-color .18s,box-shadow .18s;}}
+
+/* Warm peer-to-peer contribution page. */
+body{background:radial-gradient(ellipse at 100% 5%,#43284c,transparent 34rem),radial-gradient(ellipse at 0 20%,#3a303f,transparent 32rem),#101323;}
+.hero h1{color:#ffdef0;text-shadow:0 2px 28px #ffc0de2d;}
+.hero p{color:#d2c2d9;}
+.card{background:linear-gradient(145deg,#322941,#232940 62%,#29263d);border-color:#715c80;box-shadow:0 18px 50px #08071150;}
+.field label{color:#f5e8ff;}
+.required-note{color:#ffd39b;}
+.hint{color:#c7bdd5;}
+input[type=text],input[type=url],textarea,select{background:#211f35;border-color:#706783;color:#fbf7ff;}
+input::placeholder,textarea::placeholder{color:#b5aec5;}
+.kind-tabs{background:#211e36;border-radius:10px;}
+.kind-tab{background:#2e2945;border-color:#665b7e;color:#efe7ff;}
+.kind-tab.active{background:linear-gradient(115deg,#ffd078,#ffbca8);border-color:#ffd078;color:#251f34;}
+.kind-tab:not(.active):hover{border-color:#d3afff;}
+.drop-zone{background:#2f2b48;border-color:#9578ae;}
+.drop-zone:hover{border-color:#d2aaff;}
+.submit-btn{background:linear-gradient(115deg,#ffd078 3%,#ffb2a8 70%,#eface7);border-color:#ffd078;color:#271b31;box-shadow:0 6px 18px #f6b3bd25;}
+
+</style>
+<link rel="stylesheet" href="smart-select.css">
 </head>
 <body>
 
@@ -115,7 +272,7 @@
       <span class="brand-mark">AI</span>
       <span class="brand-text">مسار AI<span>IUG</span></span>
     </a>
-    <a class="back-link" href="index.html">→ رجوع للموقع</a>
+    <a class="back-link" href="index.html">رجوع إلى الخطة</a>
   </div>
 </div>
 
@@ -128,29 +285,29 @@
   <div class="card">
     <form id="contribForm">
       <div class="field">
-        <label for="courseSelect">المقرر</label>
+        <label for="courseSelect">المقرر <span class="required-note">(مطلوب)</span></label>
         <select id="courseSelect" required></select>
       </div>
 
       <div class="kind-tabs" id="kindTabs">
-        <div class="kind-tab active" data-kind="link">🔗 رابط</div>
-        <div class="kind-tab" data-kind="file">📎 ملف</div>
-        <div class="kind-tab" data-kind="note">📝 ملاحظة</div>
+        <button type="button" class="kind-tab active" data-kind="link" aria-pressed="true"><span class="mode-icon" aria-hidden="true"></span>رابط</button>
+        <button type="button" class="kind-tab" data-kind="file" aria-pressed="false"><span class="mode-icon" aria-hidden="true"></span>ملف</button>
+        <button type="button" class="kind-tab" data-kind="note" aria-pressed="false"><span class="mode-icon" aria-hidden="true"></span>ملاحظة</button>
       </div>
 
       <div class="field">
-        <label for="titleInput">العنوان</label>
+        <label for="titleInput">العنوان <span class="required-note">(مطلوب)</span></label>
         <input type="text" id="titleInput" placeholder="مثال: ملخص الفصل الثالث" required>
       </div>
 
       <div class="field" id="urlField">
-        <label for="urlInput">الرابط</label>
+        <label for="urlInput">الرابط <span class="required-note">(مطلوب)</span></label>
         <input type="url" id="urlInput" placeholder="https://drive.google.com/...">
         <span class="hint">جوجل درايف، يوتيوب، أو أي رابط مفيد للمقرر</span>
       </div>
 
       <div class="field" id="fileField" style="display:none;">
-        <label>الملف</label>
+        <label>الملف <span class="required-note">(مطلوب)</span></label>
         <div class="drop-zone" id="dropZone">
           <div class="dz-icon">📁</div>
           <div class="dz-title">اسحب الملف هون أو اضغط للاختيار</div>
@@ -162,7 +319,7 @@
       </div>
 
       <div class="field" id="noteField" style="display:none;">
-        <label for="noteInput">الملاحظة</label>
+        <label for="noteInput">الملاحظة <span class="required-note">(مطلوب)</span></label>
         <textarea id="noteInput" placeholder="اكتب ملاحظتك أو نصيحتك عن المقرر..."></textarea>
       </div>
 
@@ -487,5 +644,15 @@ document.getElementById('addAnotherBtn').addEventListener('click', () => {
   urlField.style.display = ''; fileField.style.display = 'none'; noteField.style.display = 'none';
 });
 </script>
+<script>
+/* Keep native button pressed states in sync with the unchanged contribution mode logic. */
+(() => {
+ const tabs=document.getElementById('kindTabs');
+ const sync=()=>tabs.querySelectorAll('.kind-tab').forEach(t=>t.setAttribute('aria-pressed',String(t.classList.contains('active'))));
+ new MutationObserver(sync).observe(tabs,{subtree:true,attributes:true,attributeFilter:['class']});
+ sync();
+})();
+</script>
+<script src="smart-select.js" defer></script>
 </body>
 </html>

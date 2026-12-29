@@ -104,7 +104,233 @@
     .topbar-inner{padding:12px 16px;}
     .brand-text span{display:none;}
   }
+
+/* MASAR AI / design candidate — additive, removable presentation layer */
+:root {
+  --bg:#10151e;
+  --panel:#192231;
+  --panel-2:#202c3d;
+  --line:#3a485d;
+  --text:#f3f5fa;
+  --muted:#aab8ca;
+  --amber:#ffc66b;
+  --amber-dim:#72552d;
+  --violet:#a9a4ff;
+  --violet-dim:#494777;
+  --mint:#65dfb5;
+  --danger:#ff9a93;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.18);
+  --shadow-md:0 8px 26px rgba(0,0,0,.24);
+  --shadow-amber:0 4px 14px rgba(255,198,107,.12);
+}
+html{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;scroll-padding-block-start:100px;}
+body{background:var(--bg);color:var(--text);line-height:1.6;}
+.bg-aurora{display:none;}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;}
+.topbar{background:#141d2a;border-bottom:1px solid var(--line);backdrop-filter:none;}
+.topbar-inner{gap:12px;padding-block:12px;}
+.brand{min-width:0;gap:10px}
+.brand-mark{width:40px;height:40px;flex:0 0 40px;background:var(--amber);color:#16202e;border-radius:11px;box-shadow:none;font-size:16px;}
+.brand-text{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:19px;line-height:1.35;}
+.brand-text span{color:var(--muted);font-size:12px;line-height:1.5}
+.back-link{color:var(--text);min-height:44px;border-radius:10px;padding:9px 13px;}
+.hero h1{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;letter-spacing:0;line-height:1.32;}
+.hero h1 em{color:var(--amber);text-shadow:none;}
+.hero p{color:var(--muted);line-height:1.75;}
+.eyebrow{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600;letter-spacing:0;color:var(--amber);box-shadow:none;border-radius:8px;}
+.eyebrow .dot{animation:none;box-shadow:none;}
+footer{color:var(--muted);opacity:1;}
+@media(max-width:640px){
+ .topbar-inner{padding-inline:16px;gap:12px;}
+ .brand-mark{width:36px;height:36px;flex-basis:36px;font-size:14px}
+ .brand-text{font-size:17px}
+ .brand-text span{font-size:11px}
+ .back-link{font-size:13px;padding:8px 10px}
+ html{scroll-padding-block-start:82px;}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+
+.topbar-inner,.hero,.search-wrap,.grid,footer{max-width:1240px}
+.hero{padding:32px 24px 12px;}
+.eyebrow{margin-bottom:10px;font-size:13px;padding:4px 10px;}
+.hero h1{font-size:clamp(28px,3.7vw,44px);margin:0 0 10px;}
+.hero p{font-size:16px;margin:0 0 16px;max-width:850px;}
+.bot-cta{max-width:none;border-color:#485f79;background:var(--panel);padding:14px 16px;}
+.bot-cta:hover{transform:none;background:var(--panel-2);}
+.bot-cta-text{color:var(--muted);}
+.search-wrap{padding:0 24px 18px;}
+.search-box{max-width:100%;}
+.search-box input{min-height:48px;background:#111a28;border-color:#63748b;border-radius:10px;font-size:16px;}
+.search-box input::placeholder{color:var(--muted);}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;}
+.subj-card{padding:15px;background:var(--panel);border-color:#394b62;}
+.subj-card:hover{transform:none;border-color:var(--mint);}
+.subj-head{padding-bottom:10px;border-bottom:1px solid var(--line);}
+.subj-head h3{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:18px;font-weight:700;min-width:0;}
+.subj-ic{width:36px;height:36px;}
+.subj-count{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:12px;color:var(--mint);border-color:#395d59;}
+.file-item{padding:6px 5px;min-height:47px;font-size:14px;}
+.file-name{white-space:normal;overflow:visible;word-break:break-word;line-height:1.4;text-overflow:clip;}
+.file-dl{display:grid;place-items:center;width:40px;height:40px;color:var(--mint);background:#1e3840;border:1px solid #35545d;border-radius:8px;font-size:15px;}
+.file-ic{font-size:15px;}
+.file-note{font-family:'IBM Plex Sans Arabic',sans-serif;}
+@media(max-width:640px){.hero{padding:20px 16px 12px;}.hero h1{font-size:29px;}.hero p{font-size:14px;}.grid{padding:0 16px 52px;grid-template-columns:1fr;gap:12px;}.search-wrap{padding:0 16px 18px;}.subj-card{padding:13px;}.subj-head h3{font-size:17px;}.bot-cta{padding:12px;}.brand-text span{display:block;}}
+
+
+/* Round 2: reliable icons even when decorative webfonts fail, mint library identity */
+.brand-mark{background:var(--mint);}
+.eyebrow,.hero h1 em{color:var(--mint);}
+.eyebrow{border-color:#397461;background:#163229;}
+.eyebrow .dot{background:var(--mint);}
+.hero{padding-block:26px 9px;}
+.hero p{margin-bottom:12px;}
+.bot-cta{margin-bottom:0;border-color:#376b5f;}
+.bot-cta-icon{color:var(--mint);}
+.bot-cta-icon i,.subj-ic i,.file-dl i,.bot-cta-arrow i{display:none;}
+.bot-cta-icon::before,.subj-ic::before,.bot-cta-arrow::before,.file-dl::before,.file-ic::before{
+ content:"";display:block;width:19px;height:19px;flex:0 0 19px;background:currentColor;mask-size:contain;mask-position:center;mask-repeat:no-repeat;
+}
+.bot-cta-icon::before{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' d='m2 10 20-8-8 20-4-8-8-4Zm8 4 7-7'/%3E%3C/svg%3E");}
+.bot-cta-arrow::before{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' d='m15 6-6 6 6 6'/%3E%3C/svg%3E");}
+.subj-ic::before{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M3 19V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v10H3Z'/%3E%3C/svg%3E");}
+.file-ic{font-size:0!important;}
+.file-ic::before{width:17px;height:20px;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' d='M5 3h9l5 5v13H5V3Zm9 0v6h5M8 14h8M8 18h6'/%3E%3C/svg%3E");}
+.file-dl{width:auto;min-width:68px;height:44px;padding:4px 6px;display:flex;align-items:center;justify-content:center;gap:3px;}
+.file-dl::before{width:16px;height:16px;flex-basis:16px;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none' d='M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4'/%3E%3C/svg%3E");}
+.file-dl::after{content:"تحميل";font-family:'IBM Plex Sans Arabic',sans-serif;font-size:12px;font-weight:600;}
+a.file-name{color:#e5f5ef;}
+a.file-name::after{content:" ↗";color:var(--mint);white-space:nowrap;}
+.search-wrap{padding-bottom:12px;}
+.search-box input:focus{border-color:var(--mint);outline:2px solid #65dfb53a;}
+@media(max-width:640px){.hero{padding-block:17px 9px;}.hero h1{font-size:27px;}.file-dl{min-width:64px;}.file-item{gap:6px;padding-inline:3px;}.subj-card{padding-inline:12px;}}
+
+
+.file-name{unicode-bidi:plaintext;}
+.file-dl{min-width:68px;}
+
+
+.grid{align-items:start;}
+.file-name{direction:rtl;unicode-bidi:isolate;}
+.filename-ext{display:inline-block;direction:ltr;unicode-bidi:isolate;}
+.back-link{display:inline-flex;align-items:center;gap:7px;}
+.back-link>i{display:none;}
+.back-link::before{content:"";width:17px;height:17px;flex:0 0 17px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4' d='M3 12h17m-6-6 6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;}
+
+
+/* File extension and open action are stable, nonwrapping tokens. */
+a.file-name{display:flex;align-items:center;gap:5px;min-width:0;}
+a.file-name .filename-base{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;line-height:1.45;unicode-bidi:plaintext;}
+.filename-ext{flex:0 0 auto;white-space:nowrap;font:600 11px/1.3 Arial,system-ui,sans-serif;color:var(--mint);border:1px solid #42655e;background:#15312d;border-radius:5px;padding:3px 5px;direction:ltr;unicode-bidi:isolate;}
+a.file-name::after{content:"";flex:0 0 11px;width:11px;height:11px;display:inline-block;background:var(--mint);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round' d='M6 18 18 6M8 6h10v10'/%3E%3C/svg%3E") center/contain no-repeat;}
+.file-item{min-height:48px;gap:6px;}
+.file-name{font-size:14px;}
+.subj-count{font-size:13px;}
+@media(max-width:640px){a.file-name{gap:4px;}a.file-name::after{flex-basis:10px;width:10px;height:10px;}.file-dl{min-width:60px;}.file-dl::after{font-size:12px;}.filename-ext{font-size:10px;padding:3px;}}
+
+
+a.file-name{min-height:44px;align-items:center;padding-block:4px;border-radius:7px;}
+a.file-name:hover .filename-base{text-decoration:underline;text-underline-offset:3px;}
+.filename-ext{font-size:12px;}
+.filename-base{overflow-wrap:anywhere;text-wrap:pretty;}
+.filename-base .number-tail{white-space:nowrap;display:inline-block;max-width:100%;}
+.file-dl::after{font-size:13px;}
+@media(max-width:640px){.filename-ext{font-size:11px;}.file-dl::after{font-size:12px;}}
+
+
+/* One genuine open target: its action wording is presentation-only and keeps exact filename data. */
+a.file-name::after{display:none;content:none;}
+.file-open-affordance{display:inline-flex;align-items:center;gap:3px;flex:0 0 auto;color:var(--mint);font-size:12px;font-weight:700;white-space:nowrap;}
+.file-open-affordance::before{content:"فتح";}
+.file-open-affordance::after{content:"";width:12px;height:12px;flex:0 0 12px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' d='M6 18 18 6M8 6h10v10'/%3E%3C/svg%3E") center/contain no-repeat;}
+.file-item{gap:9px;border-radius:7px;}
+a.file-name{border:1px solid transparent;padding:5px 3px;min-height:44px;}
+a.file-name:hover,.file-item:focus-within a.file-name{border-color:#3d625d;background:#17302b;}
+.filename-ext{font-size:12px;line-height:1.3;}
+@media(min-width:900px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;}
+ .subj-card{padding:16px;}
+ a.file-name{gap:8px;}
+ .file-name .filename-base{font-size:15px;}
+ .file-list{gap:2px;}
+}
+@media(max-width:640px){
+ .file-item{gap:6px;align-items:center;}
+ a.file-name{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"title title" "ext open";gap:3px 7px;align-items:center;justify-content:start;padding:5px 3px;}
+ .filename-base{grid-area:title;}
+ .filename-ext{grid-area:ext;justify-self:start;font-size:11px;}
+ .file-open-affordance{grid-area:open;justify-self:start;font-size:12px;}
+}
+
 </style>
+<style id="campus-color-edition">
+/* Campus edition: color carries information, not noise. Presentation only. */
+:root{
+ --bg:#101323; --panel:#202039; --panel-2:#272944; --line:#51516c;
+ --text:#f7f7ff; --muted:#b9bad0; --amber:#ffd078; --violet:#b6a5ff; --mint:#64e9c4;
+ --pink:#ff9dc5; --blue:#91caff;
+ --campus-rainbow:linear-gradient(120deg,#b29aff 0%,#6be3d7 46%,#ffd078 100%);
+}
+body{background:radial-gradient(ellipse at 91% 3%,#32234f 0,transparent 37rem),radial-gradient(ellipse at 1% 21%,#123a48 0,transparent 32rem),#101323;color:var(--text);}
+.topbar{background:linear-gradient(112deg,#222044,#1b2840 58%,#24213e);border-bottom-color:#554c72;box-shadow:0 5px 24px #07091c40;}
+.brand-mark{background:linear-gradient(135deg,#d4b5ff,#a397ff 55%,#7ee8d7);color:#25203d;border:1px solid #e2dcff;box-shadow:0 4px 18px #b09dff35;border-radius:12px;}
+.brand-text span{color:#c8c8dc;}
+.eyebrow{background:#312844;color:#f0d4ff;border-color:#76628a;border-radius:999px;}
+.eyebrow .dot{background:#e4a2ff;box-shadow:0 0 11px #e4a2ff80;}
+.hero h1{color:#fff4fc;}
+.hero p{color:#c3c5df;}
+.back-link,.cp-burger,.rv-back{border-color:#696087;color:#f0ecff;}
+:focus-visible{outline-color:#f1d17d;}
+footer{color:#b5b8d2;}
+@media(prefers-reduced-motion:no-preference){.course,.path-node,.subj-card,.file-dl,.open-course-btn,.kind-tab,.submit-btn{transition:background-color .18s,border-color .18s,box-shadow .18s;}}
+
+/* The library has a complementary mint/cyan identity. */
+body{background:radial-gradient(ellipse at 88% 4%,#193e3f 0,transparent 32rem),radial-gradient(ellipse at 0 18%,#343052,transparent 36rem),#101323;}
+.topbar{background:linear-gradient(120deg,#243c47,#25213d);border-color:#57737c;}
+.brand-mark{background:linear-gradient(135deg,#a6ffdb,#64deca);border-color:#b8ffe4;color:#173b36;box-shadow:0 4px 18px #68dfc635;}
+.hero h1{color:#8bf0cb;text-shadow:0 2px 30px #8bf0cb24;}
+.eyebrow{background:#234345;color:#9af3d5;border-color:#5d9f8c;}
+.eyebrow .dot{background:#83eccb;box-shadow:0 0 12px #6de4ce66;}
+.bot-cta{background:linear-gradient(100deg,#224745,#30364d);border-color:#5c9e95;color:#e6fff4;}
+.bot-cta-icon{color:#85efcf;}
+.search-wrap input{background:#1d273d;border-color:#69848e;color:#f7faff;}
+.subj-card{background:linear-gradient(135deg,#243649,#24253b);border-color:#597a80;box-shadow:0 5px 20px #090d1b40;}
+.subj-card:nth-child(4n+1){--subject-accent:#7ee8c9;}
+.subj-card:nth-child(4n+2){--subject-accent:#a9baff;}
+.subj-card:nth-child(4n+3){--subject-accent:#ffd078;}
+.subj-card:nth-child(4n+4){--subject-accent:#f3a7d3;}
+.subj-head h2,.subj-ic{color:var(--subject-accent,#7ee8c9);}
+.subj-ic{background:color-mix(in srgb,var(--subject-accent,#7ee8c9) 16%,#24304a);border-color:color-mix(in srgb,var(--subject-accent,#7ee8c9) 34%,#465b72);}
+.subj-count{color:var(--subject-accent,#7ee8c9);}
+.file-item{border-color:#4a5e73;}
+.file-dl{background:#244b50;border-color:#588d89;color:#9cf5d8;}
+.file-dl:hover{background:#335f5d;border-color:#7ee8c9;color:#f5ffff;}
+.file-open-affordance{color:#9cf5d8;}
+.filename-ext{background:#244b50;color:#a8f5e4;border-color:#568d85;}
+
+/* Consistent 12px between subject groups, including when one has more files.
+   RTL source order remains top-to-bottom; balanced columns avoid artificial row gaps. */
+.grid{gap:12px;}
+.subj-card{margin:0;padding:14px;box-sizing:border-box;}
+.subj-head{gap:9px;padding-bottom:9px;margin-bottom:8px;}
+.subj-head h3{color:var(--subject-accent,#7ee8c9);}
+.file-list{gap:4px;}
+.file-item{min-height:48px;padding:5px 4px;align-items:center;gap:8px;}
+.file-item + .file-item{border-block-start:1px solid #657c8c33;border-radius:0;}
+a.file-name{min-height:44px;}
+@media(min-width:900px){
+ .grid{display:block;column-count:2;column-gap:14px;column-fill:balance;}
+ .grid .subj-card{display:inline-block;vertical-align:top;width:100%;break-inside:avoid;page-break-inside:avoid;margin:0 0 12px;}
+}
+@media(max-width:899px){
+ .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;}
+ .grid .subj-card{padding:12px;margin:0;}
+ .file-list{gap:2px;}
+ .file-item{gap:6px;padding:4px 3px;}
+}
+
+</style>
+<link rel="stylesheet" href="smart-select.css">
+<link rel="stylesheet" href="study-nav.css?v=14"><script defer src="study-nav.js?v=14"></script>
 </head>
 <body>
 <div class="bg-aurora" aria-hidden="true"><span></span><span></span></div>
@@ -117,7 +343,7 @@
     </div>
     <a href="index.html" class="back-link">
       <i class="ph-bold ph-arrow-right"></i>
-      <span>الرجوع لمسار AI</span>
+      <span>رجوع إلى الخطة</span>
     </a>
   </div>
 </div>
@@ -311,5 +537,42 @@
     noResults.style.display = visible === 0 ? 'block' : 'none';
   });
 </script>
+<script>
+/* Bidi presentation only: preserve exact link text and URLs. */
+document.querySelectorAll('a.file-name').forEach(a=>{
+  if(a.children.length)return;
+  const name=a.textContent, m=name.match(/(\.[a-zA-Z0-9]{2,6})(\s*)$/);
+  if(!m)return;
+  const ext=document.createElement('bdi');ext.dir='ltr';ext.className='filename-ext';ext.textContent=m[1];
+  a.replaceChildren(document.createTextNode(name.slice(0,m.index)),ext,document.createTextNode(m[2]));
+});
+</script>
+<script>
+/* File presentation only: retain every source character and real URL. */
+document.querySelectorAll('a.file-name').forEach(a=>{
+ const ext=a.querySelector('.filename-ext'); if(!ext)return;
+ const base=document.createElement('span');base.className='filename-base';
+ while(a.firstChild && a.firstChild!==ext)base.appendChild(a.firstChild);
+ a.prepend(base);a.setAttribute('aria-label','فتح الملف: '+a.textContent);
+});
+</script>
+<script>
+/* Open target name and word+number grouping preserve all original source text. */
+document.querySelectorAll('a.file-name').forEach(a=>{
+ a.title='فتح الملف: '+a.textContent;
+ const el=a.querySelector('.filename-base');if(!el||el.children.length)return;
+ const text=el.textContent,m=text.match(/([^\s]+\s+\([0-9٠-٩]{1,3}\))(\s*)$/u);
+ if(!m||m[1].length>18)return;
+ const span=document.createElement('span');span.className='number-tail';span.textContent=m[1];
+ el.replaceChildren(document.createTextNode(text.slice(0,m.index)),span,document.createTextNode(m[2]));
+});
+</script>
+<script>
+/* Empty decorative span receives a visible label from CSS; link text/href remain exactly as sourced. */
+document.querySelectorAll('a.file-name').forEach(a=>{
+ const cue=document.createElement('span');cue.className='file-open-affordance';cue.setAttribute('aria-hidden','true');a.appendChild(cue);
+});
+</script>
+<script src="smart-select.js" defer></script>
 </body>
 </html>
