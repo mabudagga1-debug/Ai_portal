@@ -1386,6 +1386,42 @@ body.admin-mode #adminBtn{background:#5a4585;color:#fff;}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
 <link rel="alternate icon" href="/favicon.ico?v=1" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style id="masar-course-header-v19">
+/* Full-width sticky background, same content rails as every course resource. */
+#coursePage .cp-topbar{
+  display:block;position:sticky;top:0;z-index:5;width:100%;max-width:none;
+  margin:0;padding:0;min-height:0;box-shadow:0 3px 14px #100e241f;
+  clip-path:none;border-bottom:1px solid #554c72;
+  background:linear-gradient(110deg,#25263e 0%,#302749 52%,#263048 100%);
+}
+#coursePage .cp-topbar-inner{
+  width:100%;max-width:1100px;margin-inline:auto;padding:14px 24px;
+  min-height:78px;display:flex;align-items:center;justify-content:space-between;
+  gap:16px;box-sizing:border-box;
+}
+#coursePage .cp-identity{flex:1 1 0;min-width:0;gap:12px;align-items:center;}
+#coursePage .cp-code{font-size:12px;color:#c2bfd6;line-height:1.45;letter-spacing:.035em;}
+#coursePage .cp-name{font:700 clamp(17px,1.65vw,22px)/1.4 'IBM Plex Sans Arabic',system-ui,sans-serif;color:#f7f2ff;white-space:normal;overflow-wrap:anywhere;}
+#coursePage .cp-burger{
+  min-height:44px;padding:9px 15px;border-radius:12px;background:#20263c;
+  color:#f0eaff;border:1px solid #8473ad;gap:8px;
+}
+#coursePage .cp-burger:hover{background:#3b3158;border-color:#c4afff;}
+#coursePage .cp-type-badge{padding:4px 10px;min-height:30px;display:inline-flex;align-items:center;white-space:nowrap;}
+@media(max-width:640px){
+  #coursePage .cp-topbar-inner{padding:9px 16px;min-height:68px;gap:8px;}
+  #coursePage .cp-identity{gap:6px;}
+  #coursePage .cp-name{font-size:15px;line-height:1.45;}
+  #coursePage .cp-code{font-size:11px;}
+  #coursePage .cp-burger{min-height:44px;padding:7px 9px;font-size:12px;gap:4px;}
+  #coursePage .cp-type-badge{min-height:26px;padding:3px 6px;font-size:11px;}
+}
+@media(max-width:360px){
+  #coursePage .cp-topbar-inner{padding-inline:16px;gap:6px;}
+  #coursePage .cp-identity{flex-wrap:wrap;gap:3px 6px;}
+  #coursePage .cp-heading{max-width:100%;}
+}
+</style>
 </head>
 <body>
 <div class="bg-aurora" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -1506,12 +1542,14 @@ body.admin-mode #adminBtn{background:#5a4585;color:#fff;}
 <!-- ===== Standalone Course Detail Page ===== -->
 <div class="course-page" id="coursePage">
   <div class="cp-topbar">
+    <div class="cp-topbar-inner">
     <button class="cp-burger" id="cpBack" title="رجوع إلى الخطة" aria-label="رجوع إلى الخطة"><span aria-hidden="true">→</span><span class="return-full">رجوع إلى الخطة</span><span class="return-short" aria-hidden="true">إلى الخطة</span></button>
     <div class="cp-identity"><div class="cp-heading">
       <div class="cp-code mono" id="cpCode"></div>
       <div class="cp-name" id="cpName"></div>
     </div>
     <div class="cp-type-badge" id="cpType"></div></div>
+    </div>
   </div>
   <div class="cp-body" id="cpBody"></div>
 </div>
