@@ -1422,6 +1422,90 @@ body.admin-mode #adminBtn{background:#5a4585;color:#fff;}
   #coursePage .cp-heading{max-width:100%;}
 }
 </style>
+<style id="masar-admin-visual-v20">
+/* Admin-only toolbar, shared page rails and a calmer review workspace. */
+#adminBar{padding:0;margin:0;width:100%;background:#222237;border-bottom:1px solid #554b70;font:400 14px/1.5 'IBM Plex Sans Arabic',system-ui,sans-serif;color:#ece8f8;}
+#adminBar .admin-bar-inner{width:100%;max-width:1240px;margin-inline:auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+#adminBar .admin-bar-info{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto;flex-wrap:wrap;}
+#adminBar .admin-state-mark{width:42px;height:42px;display:inline-grid;place-items:center;flex:0 0 42px;background:#234238;border:1px solid #508b79;border-radius:12px;color:#a4efcf;}
+#adminBar svg{width:19px;height:19px;flex:0 0 19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+#adminBar .admin-state-title{font-size:15px;color:#f5f0ff;display:block;line-height:1.4;font-weight:700;}
+#adminBar .admin-state-title span{font-size:11px;color:#a3eace;margin-inline-start:5px;background:#28413d;padding:2px 6px;border-radius:6px;}
+#adminBar .admin-state-sub{font-size:12px;color:#bfb9d2;}
+#autosaveStatus{font-size:12px;line-height:1.45;max-width:100%;overflow-wrap:anywhere;}
+#autosaveStatus:empty{display:none;}
+#adminBar .admin-bar-actions{display:flex;gap:8px;align-items:center;flex:0 0 auto;}
+#adminBar .admin-bar-actions button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #686083;border-radius:10px;background:#302c46;color:#f2edff;padding:9px 12px;font:600 14px/1.2 'IBM Plex Sans Arabic',system-ui,sans-serif;white-space:nowrap;cursor:pointer;}
+#adminBar .admin-bar-actions button:hover{background:#3f3859;border-color:#bba8f6;}
+#adminBar #reviewBtn{background:#bda9f7;color:#252039;border-color:#c9b7ff;}
+#adminBar #reviewBtn:hover{background:#d1c2ff;color:#252039;}
+#adminBar #reviewBadge{position:static;min-width:22px;height:22px;align-items:center;justify-content:center;border-radius:999px;padding:0 5px;background:#33284d;color:#fff;font-size:12px;}
+#adminBar #adminLogout{background:transparent;border-color:#8c596a;color:#ffb9c9;}
+#adminBar #adminLogout:hover{background:#412b3b;border-color:#e295a7;}
+body.admin-mode #adminBtn{background:#37314e;color:#e8ddff;border-color:#8879ad;}
+#reviewModal,#historyModal{width:min(100%,700px);max-height:min(86vh,760px);max-height:min(86dvh,760px);background:#252239;border:1px solid #6c608c;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;text-align:right;overflow:hidden;}
+#reviewModal .review-modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+#reviewModal .review-modal-intro{min-width:0;}
+#reviewModal .review-modal-kicker{display:block;color:#bba6ec;font-size:12px;font-weight:600;letter-spacing:.015em;}
+#reviewModal .admin-modal-title,#historyModal .admin-modal-title{font:700 23px/1.4 'IBM Plex Sans Arabic',system-ui,sans-serif;margin:2px 0;color:#f8f3ff;overflow-wrap:anywhere;}
+#reviewModal .admin-modal-sub,#historyModal .admin-modal-sub{font:400 14px/1.6 'IBM Plex Sans Arabic',system-ui,sans-serif;color:#c5bed6;margin:4px 0 0;padding:0;}
+#reviewModal .admin-modal-close,#historyModal .admin-modal-close{min-width:44px;width:44px;height:44px;flex:0 0 44px;border:1px solid #6f648d;border-radius:11px;background:#322b48;color:#eee6ff;}
+#reviewModal .admin-modal-close{position:static;}
+#historyModal .admin-modal-title,#historyModal .admin-modal-sub{padding-inline-end:48px;}
+#reviewModal .review-modal-summary{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border:1px solid #655677;background:#2e293f;border-radius:11px;color:#e6dced;font-size:14px;font-weight:600;}
+#reviewModal .review-state-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#d5b9fa;margin-inline-end:6px;}
+#reviewModal #reviewCount{min-width:28px;padding:2px 7px;border-radius:8px;background:#41345c;color:#eee3ff;text-align:center;font:700 14px/1.5 'JetBrains Mono',system-ui,sans-serif;}
+#reviewList{flex:1 1 auto;min-height:0;max-height:520px;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;text-align:right;padding:0 0 3px;}
+#reviewList .contrib-card{padding:13px;background:#2d2943;border:1px solid #5c5279;border-radius:14px;display:flex;flex-direction:column;gap:10px;min-width:0;}
+#reviewList .contrib-card-head{display:flex;align-items:flex-start;gap:9px;min-width:0;}
+#reviewList .contrib-file-symbol{width:42px;height:42px;flex:0 0 42px;border:1px solid #77669c;border-radius:11px;background:#41365a;display:grid;place-items:center;font-size:20px;}
+#reviewList .contrib-card-title{flex:1 1 0;min-width:0;overflow-wrap:anywhere;}
+#reviewList .contrib-kind{display:block;font-size:11px;color:#c6b1f5;line-height:1.35;font-weight:600;}
+#reviewList h3{margin:2px 0 3px;font:700 16px/1.55 'IBM Plex Sans Arabic',system-ui,sans-serif;color:#f8f2ff;overflow-wrap:anywhere;}
+#reviewList .contrib-meta,#reviewList .contrib-timestamp{font:400 12px/1.6 'IBM Plex Sans Arabic',system-ui,sans-serif;color:#c6bfd9;overflow-wrap:anywhere;}
+#reviewList .contrib-meta .mono{font-size:11.5px;color:#e5d6ff;}
+#reviewList .contrib-preview{flex:0 0 auto;min-height:44px;display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 11px;border:1px solid #8575ad;color:#e4d7ff;background:#37304e;border-radius:9px;font-weight:600;font-size:13px;text-decoration:none;}
+#reviewList .contrib-preview:hover{background:#4a3d69;border-color:#c3acf9;}
+#reviewList .contrib-note{border:1px solid #514968;border-radius:9px;background:#28243a;padding:8px 10px;overflow-wrap:anywhere;font-size:13px;color:#e7e0f4;}
+#reviewList .contrib-note b{font-size:11px;color:#c2acd9;}
+#reviewList .contrib-note p{margin:3px 0;white-space:pre-wrap;}
+#reviewList .contrib-timestamp{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;border-bottom:1px solid #514967;padding-bottom:8px;}
+#reviewList .contrib-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+#reviewList .contrib-actions button{min-height:44px;border:1px solid #72678d;border-radius:10px;font:700 14px/1.3 'IBM Plex Sans Arabic',system-ui,sans-serif;cursor:pointer;}
+#reviewList .contrib-approve{background:#a7e8ce;color:#20382f;border-color:#a7e8ce!important;}
+#reviewList .contrib-approve:hover{background:#c3f3e0;}
+#reviewList .contrib-reject{background:#382d42;color:#f1aabd;border-color:#8e5b73!important;}
+#reviewList .contrib-reject:hover{background:#503447;}
+#reviewList button:disabled{opacity:.55;cursor:wait;}
+#reviewList .review-empty{text-align:center;color:#d4cbe5;padding:32px 12px;display:grid;justify-items:center;gap:6px;background:#2c273e;border:1px dashed #645777;border-radius:13px;}
+#reviewList .review-empty b{font-size:16px;color:#f3ecff;}
+#reviewList .review-empty span{font-size:13px;}
+#reviewList .review-empty-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#345044;color:#a7e8ce;font-size:26px;}
+#reviewList .review-error{border-color:#946277;}
+#historyModal #historyList{min-height:0;overscroll-behavior:contain;}
+#historyList>div{border-color:#615577!important;background:#302940;border-radius:11px!important;overflow-wrap:anywhere;}
+#historyList [data-restore]{min-height:44px;border-color:#8774aa!important;background:#42355e!important;color:#eee6ff!important;border-radius:9px!important;}
+@media(max-width:760px){
+ #adminBar .admin-bar-inner{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding:9px 16px;}
+ #adminBar .admin-bar-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+ #adminBar .admin-bar-actions button{min-width:0;padding:7px 5px;gap:4px;font-size:13px;}
+ #adminBar svg{width:16px;height:16px;flex-basis:16px;}
+ #adminBar .admin-state-mark{width:36px;height:36px;flex-basis:36px;border-radius:9px;}
+ .admin-modal-overlay:has(#reviewModal),.admin-modal-overlay:has(#historyModal){padding:12px;}
+ #reviewModal,#historyModal{padding:14px;max-height:calc(100dvh - 24px);border-radius:16px;}
+ #reviewModal .admin-modal-title,#historyModal .admin-modal-title{font-size:20px;}
+ #reviewList .contrib-card{padding:10px;gap:8px;}
+ #reviewList .contrib-file-symbol{width:34px;height:34px;flex-basis:34px;font-size:17px;}
+ #reviewList .contrib-card-head{flex-wrap:wrap;gap:7px;}
+ #reviewList .contrib-preview{margin-inline-start:auto;}
+}
+@media(max-width:360px){
+ #adminBar .admin-bar-actions button{font-size:12px;white-space:normal;min-height:44px;}
+ #adminBar #reviewBtn svg{display:none;}
+ #adminBar #reviewBadge{min-width:18px;height:18px;font-size:10px;padding-inline:3px;}
+ #reviewList .contrib-preview{width:100%;margin:0;}
+}
+</style>
 </head>
 <body>
 <div class="bg-aurora" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -1446,11 +1530,6 @@ body.admin-mode #adminBtn{background:#5a4585;color:#fff;}
       <span aria-hidden="true" style="margin-inline-end:4px;">⬆️</span>
       <span>شارك ملف</span>
     </a>
-    <button id="reviewBtn" class="admin-btn admin-only" style="position:relative;" title="مراجعة مساهمات الطلبة">
-      <span class="admin-btn-icon" aria-hidden="true"><i class="ph-bold ph-tray"></i></span>
-      <span>مراجعة المساهمات</span>
-      <span id="reviewBadge" style="display:none; position:absolute; top:-6px; left:-6px; background:var(--danger); color:#fff; font-size:10px; font-family:'JetBrains Mono'; min-width:17px; height:17px; border-radius:20px; align-items:center; justify-content:center; padding:0 4px;">0</span>
-    </button>
     <button id="adminBtn" class="admin-btn">
       <span class="admin-btn-icon" aria-hidden="true">
         <i class="ph-bold ph-shield-check"></i>
@@ -1459,11 +1538,19 @@ body.admin-mode #adminBtn{background:#5a4585;color:#fff;}
     </button>
   </div>
 </div>
-<div id="adminBar" class="admin-bar" style="display:none;">
-  <span>✏️ وضع التعديل مفعّل — تقدر تضيف/تعدّل/تحذف روابط المصادر لأي مساق</span>
-  <span id="autosaveStatus" style="margin-inline-start:auto; font-size:12px; opacity:.85;"></span>
-  <button id="historyBtn" type="button">سجل النسخ</button>
-  <button id="adminLogout">تسجيل خروج</button>
+<div id="adminBar" class="admin-bar" style="display:none;" aria-label="أدوات المشرف">
+  <div class="admin-bar-inner">
+    <div class="admin-bar-info">
+      <span class="admin-state-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 4.5-3.2 7.5-8 9-4.8-1.5-8-4.5-8-9V6l8-3Z"/><path d="m8.5 12 2.4 2.4 4.8-5"/></svg></span>
+      <div><strong class="admin-state-title">وضع الأدمن <span>مفعّل</span></strong><div class="admin-state-sub">إدارة مصادر المساقات والمساهمات</div></div>
+      <span id="autosaveStatus" role="status" aria-live="polite"></span>
+    </div>
+    <div class="admin-bar-actions">
+      <button id="reviewBtn" class="admin-only" type="button" title="مراجعة مساهمات الطلبة"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 13h5l2 3h2l2-3h5"/></svg><span>المساهمات</span><span id="reviewBadge" style="display:none" aria-label="عدد المساهمات المعلّقة">0</span></button>
+      <button id="historyBtn" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.6 7M3 5v6h6M12 7v5l3 2"/></svg><span>سجل النسخ</span></button>
+      <button id="adminLogout" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H4v16h6M10 12h10m-4-4 4 4-4 4"/></svg><span>خروج</span></button>
+    </div>
+  </div>
 </div>
 
 <!-- ===== History Modal ===== -->
@@ -1478,11 +1565,13 @@ body.admin-mode #adminBtn{background:#5a4585;color:#fff;}
 
 <!-- ===== Review Contributions Modal ===== -->
 <div class="admin-modal-overlay" id="reviewModalOverlay">
-  <div class="admin-modal" id="reviewModal" role="dialog" aria-modal="true" style="max-width:640px;">
-    <button class="admin-modal-close" id="reviewModalClose" title="إغلاق" aria-label="إغلاق">✕</button>
-    <div class="admin-modal-title">مراجعة مساهمات الطلبة</div>
-    <div class="admin-modal-sub">وافق أو ارفض الملفات اللي بعتها الطلبة قبل ما تظهر بصفحات المساقات.</div>
-    <div id="reviewList" style="max-height:440px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; text-align:right;"></div>
+  <div class="admin-modal masar-admin-dialog" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+    <div class="review-modal-header">
+      <div class="review-modal-intro"><span class="review-modal-kicker">لوحة الإشراف</span><h2 class="admin-modal-title" id="reviewModalTitle">مراجعة المساهمات</h2><p class="admin-modal-sub">راجع ملفات الطلبة قبل نشرها في المساقات.</p></div>
+      <button class="admin-modal-close" id="reviewModalClose" type="button" title="إغلاق" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="review-modal-summary"><span><span class="review-state-dot"></span> بانتظار المراجعة</span><output id="reviewCount" aria-live="polite">—</output></div>
+    <div id="reviewList" class="review-list" aria-live="polite"></div>
   </div>
 </div>
 
@@ -2174,43 +2263,49 @@ function contribTypeIcon(t){ return {image:'🖼️', video:'🎬', audio:'🎵'
 async function loadPendingContributions(){
   const { data, error } = await sb.from('pending_contributions')
     .select('*').eq('status','pending').order('created_at', { ascending:true });
-  if(error){ console.error('تعذر تحميل المساهمات:', error.message); return []; }
+  if(error){ console.error('تعذر تحميل المساهمات:', error.message); throw error; }
   return data || [];
 }
 
 function contribCardHTML(item){
   const created = new Date(item.created_at).toLocaleString('ar-EG', { dateStyle:'medium', timeStyle:'short' });
+  const kind = ({image:'صورة', video:'فيديو', audio:'صوت', link:'رابط', document:'مستند'})[item.type] || 'ملف';
   return `
-    <div class="contrib-card" data-id="${item.id}" style="border:1px solid var(--line); border-radius:12px; padding:14px 16px; background:var(--panel-2);">
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:8px;">
-        <div>
-          <div style="font-weight:700; font-size:14px;">${contribTypeIcon(item.type)} ${esc(item.title)}</div>
-          <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">
-            <span class="mono">${esc(item.course_code)}</span> — ${esc(item.course_name || '')}
-            ${item.folder ? ' · تصنيف: ' + esc(item.folder) : ''}
-          </div>
+    <article class="contrib-card" data-id="${esc(item.id)}">
+      <div class="contrib-card-head">
+        <span class="contrib-file-symbol" aria-hidden="true">${contribTypeIcon(item.type)}</span>
+        <div class="contrib-card-title">
+          <span class="contrib-kind">${kind}</span>
+          <h3>${esc(item.title)}</h3>
+          <div class="contrib-meta"><bdi class="mono">${esc(item.course_code)}</bdi> ${esc(item.course_name || '')}${item.folder ? ' · ' + esc(item.folder) : ''}</div>
         </div>
-        <a href="${safeUrl(item.url)}" target="_blank" rel="noopener" style="flex:0 0 auto; font-size:12px; color:var(--violet); border:1px solid var(--violet-dim); padding:4px 10px; border-radius:7px; text-decoration:none;">معاينة ↗</a>
+        <a class="contrib-preview" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">معاينة <span aria-hidden="true">↗</span></a>
       </div>
-      ${item.note ? `<div style="font-size:12.5px; color:var(--text); margin-bottom:6px;">📝 ${esc(item.note)}</div>` : ''}
-      <div style="font-size:11px; color:var(--muted); font-family:'JetBrains Mono'; margin-bottom:10px;">
-        ${item.submitter_name ? 'من: ' + esc(item.submitter_name) + ' · ' : ''}${created}
+      ${item.note ? `<div class="contrib-note"><b>ملاحظة الطالب</b><p>${esc(item.note)}</p></div>` : ''}
+      <div class="contrib-timestamp">${item.submitter_name ? '<span>من: ' + esc(item.submitter_name) + '</span>' : ''}<span>${created}</span></div>
+      <div class="contrib-actions">
+        <button type="button" class="contrib-approve" data-id="${esc(item.id)}">✓ موافقة</button>
+        <button type="button" class="contrib-reject" data-id="${esc(item.id)}">رفض</button>
       </div>
-      <div style="display:flex; gap:8px;">
-        <button type="button" class="contrib-approve" data-id="${item.id}" style="flex:1; padding:8px; border-radius:8px; border:none; background:var(--mint); color:#0c1117; font-weight:700; cursor:pointer; font-size:12.5px;">✓ موافقة</button>
-        <button type="button" class="contrib-reject" data-id="${item.id}" style="flex:1; padding:8px; border-radius:8px; border:1px solid var(--danger); background:transparent; color:var(--danger); font-weight:700; cursor:pointer; font-size:12.5px;">✕ رفض</button>
-      </div>
-    </div>`;
+    </article>`;
 }
 
 async function renderReviewList(){
   const wrap = document.getElementById('reviewList');
-  const items = await loadPendingContributions();
-  if(items.length === 0){
-    wrap.innerHTML = '<div style="color:var(--muted); font-size:13px; padding:20px 0; text-align:center;">ما في مساهمات بانتظار المراجعة حاليًا 🎉</div>';
-    return;
+  const count = document.getElementById('reviewCount');
+  count.textContent = '—';
+  wrap.innerHTML = '<div class="review-empty" role="status">جاري تحميل المساهمات…</div>';
+  try {
+    const items = await loadPendingContributions();
+    count.textContent = String(items.length);
+    if(items.length === 0){
+      wrap.innerHTML = '<div class="review-empty"><div class="review-empty-icon" aria-hidden="true">✓</div><b>ما في مساهمات معلّقة</b><span>كل المساهمات تمت مراجعتها.</span></div>';
+      return;
+    }
+    wrap.innerHTML = items.map(contribCardHTML).join('');
+  } catch(e) {
+    wrap.innerHTML = '<div class="review-empty review-error"><b>تعذر تحميل المساهمات</b><span>أغلق النافذة وحاول فتحها مرة أخرى.</span></div>';
   }
-  wrap.innerHTML = items.map(contribCardHTML).join('');
 }
 
 async function approveContribution(id){
