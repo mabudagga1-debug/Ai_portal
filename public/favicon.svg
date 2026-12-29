@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Masar AI">
+ <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e1bfff"/><stop offset=".55" stop-color="#a99cff"/><stop offset="1" stop-color="#7ce7d5"/></linearGradient></defs>
+ <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#g)"/>
+ <rect x="2" y="2" width="60" height="60" rx="15" fill="none" stroke="#f1e8ff" stroke-opacity=".55" stroke-width="1.5"/>
+ <g fill="none" stroke="#2c2547" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 46.5 24.2 17.5 35.9 46.5M17.2 35.7h14"/><path d="M44.7 18.5h9M49.2 18.5v27M44.7 45.5h9"/></g>
+ <circle cx="53.4" cy="9.7" r="3.1" fill="#fff6ea"/>
+</svg>
